@@ -57,6 +57,12 @@ Tell the user how many songs were saved, where, and which ones are missing.
   login. Ask them first, then set `YTMP3_COOKIES_FROM_BROWSER=firefox` (or `chrome`).
 - The artist is the wrong one: use their YouTube Music channel id (`UC...`) as the name.
 
+## Moving songs to a phone
+
+To copy songs to a Samsung phone, keep albums together or import a playlist into Samsung
+Music, follow [docs/samsung-music.md](docs/samsung-music.md). It has the commands and file
+formats, so you don't need to search the web.
+
 ## Changing the code
 
 `catalog.py` finds songs, `downloader.py` saves them, and `gui.py`, `cli.py` and
