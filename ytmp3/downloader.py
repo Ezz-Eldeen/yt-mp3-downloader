@@ -120,8 +120,12 @@ class Downloader:
         to <music_dir>/<folder>/<album>/NN Title.mp3.
         """
         base = self.music_dir / safe_name(folder) if folder else self.music_dir
+        # Albums are listed before singles, so when they share a video the first one wins.
+        unique: dict[str, Track] = {}
+        for t in tracks:
+            unique.setdefault(t.video_id, t)
         items = []
-        for t in {t.video_id: t for t in tracks}.values():
+        for t in unique.values():
             if by_album and t.album:
                 number = f"{t.number:02d} " if t.number else ""
                 items.append(Item(t, base / safe_name(t.album), safe_name(number + t.title)))

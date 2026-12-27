@@ -58,6 +58,12 @@ def test_second_run_skips_and_failures_are_reported(tmp_path, fake_youtube):
     assert run(tmp_path, tracks).summary()["already_had"] == 1
 
 
+def test_a_video_shared_by_an_album_and_a_single_is_filed_under_the_album(tmp_path):
+    tracks = [Track("a", "Song", "Band", "Album", number=4), Track("a", "Song (Edit)", "Band", "Single", number=1)]
+    items = Downloader(tmp_path, workers=0).submit(tracks, by_album=True).items
+    assert [(i.folder.name, i.filename) for i in items] == [("Album", "04 Song")]
+
+
 def test_different_videos_with_the_same_name_are_both_kept(tmp_path, fake_youtube):
     tracks = [Track("a", "Same", "Band"), Track("b", "Same", "Band")]
     assert run(tmp_path, tracks).count("done") == 2
