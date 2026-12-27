@@ -3,9 +3,9 @@
 How to put downloaded songs on a Samsung phone so that Samsung Music shows the albums
 properly and can import a playlist. The commands are for Linux with GNOME's `gio`.
 
-**What has been tested:** tagging, copying and checking the files. The import in the app
-is based on the sources at the end; nobody has confirmed it here yet. Only the user can
-do that step, so ask them how it went, and update this page.
+**This works:** in December 2026 a user imported a 101-song playlist this way, with the
+songs and the `.m3u` on the SD card, and the albums showed up correctly. The fallbacks
+(internal storage, `.smpl`) come from the sources at the end and haven't been tried here.
 
 ## The short version
 
@@ -86,7 +86,7 @@ paths inside must then be full ones (see below).
 
 ## Playlist formats
 
-- **`.m3u`, relative paths (use this):** plain UTF-8 text. Paths are relative to the
+- **`.m3u`, relative paths (use this, it works):** plain UTF-8 text. Paths are relative to the
   playlist's own folder, so keep it next to the music folder on the same storage.
 - **`.m3u8`:** a user reported that it doesn't import.
 - **`.smpl`:** Samsung Music's own export format, which is JSON. Use it as a fallback. It
