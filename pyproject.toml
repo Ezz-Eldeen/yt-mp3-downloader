@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytmp3"
+version = "0.1.0"
+description = "Download YouTube links, song lists or an artist's whole catalogue as MP3, by hand or through an AI model"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # The deno extra bundles the JavaScript runtime yt-dlp needs for YouTube.
+    "yt-dlp[default,deno]",
+    "ytmusicapi>=1.12",
+    "mutagen",
+    "mcp>=2,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+ytmp3 = "ytmp3.cli:main"
+
+[tool.setuptools]
+packages = ["ytmp3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
